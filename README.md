@@ -3,9 +3,7 @@
 **PneumoDetect-DenseNet121** is a deep learning-based application for **pneumonia detection** from chest X-ray images. The system uses a **DenseNet-121** model trained on labeled X-ray datasets to classify images as **NORMAL** or **PNEUMONIA**. It also provides **Grad-CAM visualizations** to highlight regions in the lung images that contributed to the prediction.
 
 ---
-
 ## 🔹 Model Overview
-
 - **Architecture:** DenseNet-121 (modified for binary classification)  
 - **Input size:** 224 × 224 RGB images  
 - **Output classes:** 
@@ -13,7 +11,6 @@
   - `PNEUMONIA`
 
 ### **Training Parameters**
-
 - **Loss Function:** Weighted CrossEntropyLoss  
 - **Optimizer:** Adam, learning rate = 0.0005  
 - **Learning Rate Scheduler:** ReduceLROnPlateau (monitors recall)  
@@ -24,7 +21,6 @@
 ### **Evaluation Metrics**
 
 During training, the model tracks:
-
 - Accuracy (train/test)  
 - **Recall (Sensitivity)** – crucial for medical detection  
 - Precision  
@@ -58,14 +54,17 @@ For an uploaded X-ray image, the API returns:
   "gradcam": "data:image/png;base64,...",
   "original_image": "data:image/png;base64,..."
 }
+```
+
+---
 
 ## 🔹 Weights & Training Logs
 
 - Training was logged using Weights & Biases (WandB)
- under project: pneumonia-densenet-ultimate 
- "https://wandb.ai/pokharelbasanta38-khwopa-college-of-engineering/pneumonia-densenet-ultimate"
+under project: pneumonia-densenet-ultimate
+https://wandb.ai/pokharelbasanta38-khwopa-college-of-engineering/pneumonia-densenet-ultimate
 
- ## 🔹 Training result
+## 🔹 Training result
 
 - Train Acc=0.9364, Test Acc=0.9071, Recall=0.9564, F1=0.9279
 🔥 Best model updated based on recall in epoch 6. Recall decreased upto epoch 11 so early stopping was triggered.
@@ -88,10 +87,10 @@ source pneumodetect-densenet121/bin/activate
 3. **Install dependencies**
 pip install -r requirements.txt
 
-4. **Run backend server*
+4. **Run backend server**
 cd backend
 python run.py
 API will be available at: http://localhost:8000
 
-5. **Run frontend*
+5. **Run frontend**
 Open your HTML file (e.g., index.html) in a browser (you can use Live Server in VSCode).

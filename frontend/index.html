@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🫁 Pneumonia Detection System</h1>
+            <p>AI-powered chest X-ray analysis using deep learning</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Upload Chest X-ray Image</h3>
+                    <p>Click to browse or drag and drop</p>
+                    <p class="file-types">Supports: JPG, PNG, JPEG</p>
+                </div>
+            </div>
+            <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Image</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing image...</p>
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-header">
+                <h2>Analysis Results</h2>
+            </div>
+
+            <div class="prediction-card">
+                <div class="prediction-label">Diagnosis</div>
+                <div class="prediction-value" id="predictionValue">-</div>
+                <div class="confidence">
+                    <span>Confidence:</span>
+                    <span id="confidenceValue">-</span>
+                </div>
+            </div>
+
+            <div class="probabilities">
+                <h3>Class Probabilities</h3>
+                <div class="prob-item">
+                    <div class="prob-label">
+                        <span class="label-text">Normal</span>
+                        <span class="prob-value" id="normalProb">0%</span>
+                    </div>
+                    <div class="prob-bar">
+                        <div class="prob-fill normal" id="normalBar"></div>
+                    </div>
+                </div>
+                <div class="prob-item">
+                    <div class="prob-label">
+                        <span class="label-text">Pneumonia</span>
+                        <span class="prob-value" id="pneumoniaProb">0%</span>
+                    </div>
+                    <div class="prob-bar">
+                        <div class="prob-fill pneumonia" id="pneumoniaBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="images-grid">
+                <div class="image-card">
+                    <h3>Original X-ray</h3>
+                    <img id="originalImg" alt="Original X-ray">
+                </div>
+                <div class="image-card">
+                    <h3>Grad-CAM Visualization</h3>
+                    <img id="gradcamImg" alt="Grad-CAM">
+                    <p class="image-description">Highlighted areas show regions the model focused on</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="error" id="error">
+            <div class="error-content">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+                <button onclick="location.reload()" class="retry-btn">Try Again</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚠️ This tool is for educational purposes only. Always consult healthcare professionals for medical diagnosis.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
